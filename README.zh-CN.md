@@ -15,7 +15,7 @@
   <a href="https://github.com/YuJunZhiXue/dsh-purge/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
   <a href="https://awesome-dsh-plugin.com"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="awesome · DSH plugin"></a>
   <a href="https://deepseek.stream/plugins/dsh-purge"><img src="https://img.shields.io/badge/Hub-dsh--purge-1a73e8" alt="DeepSeek Harness Hub"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.0--rc.2-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
   <br>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -50,6 +50,7 @@
 - [自己的服务器](#自己的服务器)
 - [工作原理](#工作原理)
 - [还原](#还原)
+- [故障排查](#故障排查)
 - [更新](#更新)
 
 ---
@@ -579,9 +580,32 @@ flowchart LR
 
 ---
 
+## 故障排查
+
+### `unknown prompt variable "{{cwd}}"` / 消息生成失败
+
+dsh **0.2.2-rc.5** 下，一轮对话可能以这个错误结束：
+
+```text
+unknown prompt variable "{{cwd}}" in section "deployment:persona-suffix";
+registered variables: provider, model
+```
+
+rc.5 只注册 `provider` 和 `model` 两个提示词变量。**1.2.1** 之前的版本会注入带 `{{cwd}}` 的后缀，而 `dsh-system-prompt` 对未注册变量直接抛错，不再渲染。失败发生在提示词组装阶段，不是模型或网络问题，原样重试同一轮不会恢复。
+
+处理：
+
+1. 升级到 **1.2.1** 或更高版本。
+2. 重启宿主，让新的 `cordis.patch.yml` 重新合成。
+3. 重新发一条消息。失败的那一轮只留在历史里，不会自动重跑。
+
+`prompt-inject.md` 是用户文件，升级不会改写。如果你自己写了 `{{cwd}}`，请改成静态文字；1.2.1 会把未知占位符转义成字面量 `{ {cwd}}`，不会再导致渲染失败，但也不会展开。
+
+---
+
 ## 更新
 
-每一版改了什么、安装包在 [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases)。发新版时把 `package.json` 的版本号改掉，中英文说明写进 `release-notes.md`，推到 `master` 就会自动打包。同一版本再推送不会重复发包。
+每一版改了什么写在 [`release-notes.md`](release-notes.md)。本仓库的适配版本从 [Releases](https://github.com/kerzeftu/dsh-purge-clone/releases) 发布；原项目的安装包仍在 [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge/releases)。发新版时把 `package.json` 的版本号改掉，中英文说明写进 `release-notes.md`，推到 `master` 就会自动打包。同一版本再推送不会重复发包。
 
 ## 说明
 

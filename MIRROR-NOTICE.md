@@ -49,7 +49,8 @@
 
 2026-12 起，本仓库在镜像之上追加 **1.2.1 适配提交**（dsh 0.2.2-rc.5），因此当前 `master`
 与上游快照的差异包含本文件、`package.json` / `README` / `release-notes.md` 的版本与目标更新，
-以及 `lib/core.js`、`lib/index.js`、`bin/dsh-purge.js` 的补丁锚点适配。上游原版内容仍完整保留在
+以及 `lib/core.js`、`lib/index.js`、`lib/identity.js`、`cordis.patch.yml`、`presets/redteam/agent.cordis.yml`
+与 `bin/dsh-purge.js` 的补丁锚点、提示词变量适配。上游原版内容仍完整保留在
 `upstream-snapshot-6c1d638`，需要逐字节对照时以该 tag 为准。
 
 ---

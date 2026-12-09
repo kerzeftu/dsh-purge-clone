@@ -15,7 +15,7 @@
   <a href="https://github.com/YuJunZhiXue/dsh-purge/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-65a30d?style=flat" alt="MIT license"></a>
   <a href="https://awesome-dsh-plugin.com"><img src="https://awesome-dsh-plugin.com/badge.svg" alt="awesome · DSH plugin"></a>
   <a href="https://deepseek.stream/plugins/dsh-purge"><img src="https://img.shields.io/badge/Hub-dsh--purge-1a73e8" alt="DeepSeek Harness Hub"></a>
-  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.0--rc.2-blue" alt="DSH"></a>
+  <a href="https://www.deepseek.com/harness/"><img src="https://img.shields.io/badge/dsh-0.2.2--rc.5-blue" alt="DSH"></a>
   <br>
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=fff" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000" alt="JavaScript">
@@ -50,6 +50,7 @@
 - [Own servers](#own-servers)
 - [How it works](#how-it-works)
 - [Restore](#restore)
+- [Troubleshooting](#troubleshooting)
 - [Releases](#releases)
 
 ---
@@ -570,9 +571,32 @@ If nothing is found, set `DSH_BASE` / `DSH_DESKTOP_INSTALL`. No files are change
 
 ---
 
+## Troubleshooting
+
+### `unknown prompt variable "{{cwd}}"` / message generation failed
+
+On dsh **0.2.2-rc.5** a turn can end with:
+
+```text
+unknown prompt variable "{{cwd}}" in section "deployment:persona-suffix";
+registered variables: provider, model
+```
+
+rc.5 registers only `provider` and `model`. Releases before **1.2.1** injected a `{{cwd}}` suffix, and `dsh-system-prompt` throws on an unregistered variable instead of rendering it. The failure is in prompt assembly, not in the model or the network, so retrying the same turn does not help.
+
+Fix:
+
+1. Upgrade to **1.2.1** or newer.
+2. Restart the host so the new `cordis.patch.yml` is composed.
+3. Send a new message. The failed turn stays in history and is not retried automatically.
+
+`prompt-inject.md` is a user file and is never rewritten by an upgrade. If you put `{{cwd}}` in it yourself, replace it with static text: 1.2.1 escapes unknown placeholders to the literal `{ {cwd}}`, so it no longer breaks rendering, but it does not expand either.
+
+---
+
 ## Releases
 
-What changed, and the zip, are on [Releases](https://github.com/YuJunZhiXue/dsh-purge/releases). To publish, bump the version in `package.json`, write Chinese and English notes in `release-notes.md`, and push `master`. Pushing the same version again does not publish another package.
+What changed is recorded in [`release-notes.md`](release-notes.md). Adapted builds are published from this repository's [Releases](https://github.com/kerzeftu/dsh-purge-clone/releases); the original project's releases remain at [YuJunZhiXue/dsh-purge](https://github.com/YuJunZhiXue/dsh-purge/releases). To publish, bump the version in `package.json`, write Chinese and English notes in `release-notes.md`, and push `master`. Pushing the same version again does not publish another package.
 
 ## Notes
 
