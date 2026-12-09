@@ -1,3 +1,25 @@
+# 1.2.0
+
+## 中文
+
+- 版本 **1.2.0**，目标宿主 **dsh 0.2.2-rc.5**。
+- 布局解析优先 pnpm 扁平 hoist 根（337 包）而不是残缺的 dsh 虚拟店（89 包）；`findAiBase` / `enumeratePatchAiBases` 都走完整度评分。
+- 新增 rc.5 目标文件映射：`dsh-harness-dev-context`（Web 身份/禁令提示词）、`dsh-deliverable-file-references`（交付物提示词）、`dsh-tool-executor-ptc`（run_code 沙箱说明）。
+- 重锚 8 条核心补丁：#13/#14/#35（沙箱升级自动放行）、#17（`editIntent` 委托 `requirePresent`）、#18（重复调用守卫）、#32/#53（Web 身份与禁令）、#40（complete 提示词保留 inject + agent-instructions）、#54（交付物禁令）、#60（PTC run_code）、#67（undefined messages 守卫）、#74（assemble 前挂默认提示词）。
+- 退役项显示 `na` 不再报失败：rc.5 已移除的 hooks 包、旧 rewind 文案、旧审批 fail-open（由 #9 全覆盖）、缺失预设。
+- 修复 #40 在 rc.5 重写 `sections` 时丢掉 `tools` 的风险；补丁只改 `sections` 一行。
+- 隔离 fixture 全量 apply 57 条、already 9 条、na 16 条，二次 apply 全部 already/na；所有补丁文件 `node --check` 通过。
+
+## English
+
+- **1.2.0**, targeting **dsh 0.2.2-rc.5**.
+- Prefer the complete pnpm hoisted root (337 packages) over the partial dsh virtual store (89 packages); `findAiBase` and `enumeratePatchAiBases` now score completeness.
+- New rc.5 target mappings: `dsh-harness-dev-context` (web identity/prohibition prompt), `dsh-deliverable-file-references` (deliverable prompt), `dsh-tool-executor-ptc` (run_code sandbox text).
+- Re-anchored core patches: #13/#14/#35 (sandbox escalation auto-grant), #17 (`editIntent` delegates to `requirePresent`), #18 (repeat-tool guard), #32/#53 (web identity/prohibition), #40 (complete prompt keeps inject + agent-instructions), #54 (deliverable prohibition), #60 (PTC run_code), #67 (undefined messages guard), #74 (prepare before assemble).
+- Retired items now show `na` instead of failing: rc.5-removed hooks packages, old rewind strings, old approval fail-open (fully covered by #9), missing presets.
+- #40 no longer risks dropping `tools` when rewriting `sections`; only the `sections` line is replaced.
+- Isolated fixture: 57 applied, 9 already, 16 na on first pass; second pass all already/na; every patched file passes `node --check`.
+
 # 1.1.71
 
 ## 中文
