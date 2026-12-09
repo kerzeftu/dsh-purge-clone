@@ -25,7 +25,8 @@
 # ── identity ────────────────────────────────────────────────────────────────
 
 # The preset's own persona, shadowing the deployment default for this agent.
-# `{{model}}` and `{{cwd}}` resolve from the agent's own route and workspace.
+# `{{model}}` resolves from the agent's own route. rc.5 no longer registers
+# `cwd` as a prompt variable, so keep workspace text static.
 - id: persona
   name: '@deepseek-ai/dsh-persona'
   config:

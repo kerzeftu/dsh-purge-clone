@@ -1,3 +1,21 @@
+# 1.2.1
+
+## 中文
+
+- 修复 dsh 0.2.2-rc.5 下 `deployment:persona-suffix` 渲染失败：rc.5 只注册 `provider` / `model` 两个提示词变量，旧版注入的 `{{cwd}}` 会抛 `unknown prompt variable`，导致消息生成失败。
+- `lib/identity.js` 的 `CWD_ONLY_SUFFIX` 改为静态句；识别旧 `Your working directory is {{cwd}}.` / `Working directory: {{cwd}}.` 并替换，避免旧配置继续漏进 prompt。
+- `escapeDshInterpolation` 允许集收紧为 `model` / `provider`；用户提示词中的 `{{cwd}}` 会被转义成 `{ {cwd}}`，不再触发渲染异常。
+- `cordis.patch.yml` 的 `personaSuffix` 改为静态工作区描述，不依赖未注册变量。
+- 回归验证：用 rc.5 的 `renderPrompt` 渲染旧后缀、新后缀、`{{cwd}}` 输入，均通过；`node --check` 通过。
+
+## English
+
+- Fix `deployment:persona-suffix` rendering on dsh 0.2.2-rc.5: rc.5 registers only `provider` / `model` prompt variables, so the legacy `{{cwd}}` suffix raised `unknown prompt variable` and failed message generation.
+- `CWD_ONLY_SUFFIX` in `lib/identity.js` is now static; legacy `Your working directory is {{cwd}}.` / `Working directory: {{cwd}}.` values are recognized and replaced so old configs cannot leak the variable into the prompt.
+- `escapeDshInterpolation` now allows only `model` / `provider`; `{{cwd}}` in user prompt text is escaped to `{ {cwd}}` instead of failing.
+- `personaSuffix` in `cordis.patch.yml` is static and no longer depends on an unregistered variable.
+- Regression: rendered legacy suffix, new suffix, and `{{cwd}}` input through rc.5 `renderPrompt`; all pass, plus `node --check`.
+
 # 1.2.0
 
 ## 中文

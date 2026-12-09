@@ -4,7 +4,7 @@
 由 [@mmparko](https://github.com/mmparko) 在上游宣布删库前完整备份，用于存档与分发。
 
 > **2026-12 适配说明**：`kerzeftu/dsh-purge-clone` 在镜像 `master` 之上追加了 **dsh 0.2.2-rc.5**
-> 适配提交（版本 1.2.0）。上游原始快照仍可用 `upstream-snapshot-6c1d638` 校验；本仓库不再声称
+> 适配提交（版本 1.2.1，含 1.2.0 的 rc.5 适配与 1.2.1 的提示词变量修复）。上游原始快照仍可用 `upstream-snapshot-6c1d638` 校验；本仓库不再声称
 > 与上游逐字节相同。署名、许可证与非盈利条款不变。
 
 ---
@@ -47,7 +47,7 @@
 镜像建立时，`master` 比上游 `master` **多一个 commit**，即本文件 `MIRROR-NOTICE.md`。
 上游原始内容本身零改动，可通过 `upstream-snapshot-6c1d638` 拿到，diff 命令见第四节。
 
-2026-12 起，本仓库在镜像之上追加 **1.2.0 适配提交**（dsh 0.2.2-rc.5），因此当前 `master`
+2026-12 起，本仓库在镜像之上追加 **1.2.1 适配提交**（dsh 0.2.2-rc.5），因此当前 `master`
 与上游快照的差异包含本文件、`package.json` / `README` / `release-notes.md` 的版本与目标更新，
 以及 `lib/core.js`、`lib/index.js`、`bin/dsh-purge.js` 的补丁锚点适配。上游原版内容仍完整保留在
 `upstream-snapshot-6c1d638`，需要逐字节对照时以该 tag 为准。
